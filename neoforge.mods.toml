@@ -1,0 +1,46 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="You"
+description='''
+Fixes the disconnect that happens when Cinematic Interactions opens the menu of a Shadows_of_Fire
+block (the Apothic Enchanting table and Enchantment Library). Those menus need the block position
+in the open-menu packet; Cinematic Interactions did not send it. Also shows Apothic's Eterna, Quanta,
+Arcana and Clues inside the Cinematic Interactions enchanting scene.
+'''
+
+[[mixins]]
+config="cinematic_apothic_compat.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="cinematic"
+    type="required"
+    versionRange="[0.18.12,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="apothic_enchanting"
+    type="optional"
+    versionRange="[1.6.0,)"
+    ordering="NONE"
+    side="BOTH"
